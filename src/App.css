@@ -1,0 +1,125 @@
+/* App-specific styles - most styles are in index.css */
+
+/* Ensure proper dark mode */
+.game-container {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top center, #18181b 0%, #09090b 50%);
+}
+
+/* Canvas specific */
+canvas {
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Prevent text selection during gameplay */
+.game-container button,
+.game-container canvas {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Active button press effect */
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Smooth number transitions */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+/* Gold shimmer effect on title */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-text {
+  background: linear-gradient(
+    90deg,
+    #fbbf24 0%,
+    #fef3c7 25%,
+    #fbbf24 50%,
+    #d97706 75%,
+    #fbbf24 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Responsive canvas container */
+.canvas-container {
+  max-width: 100%;
+  aspect-ratio: 6/7;
+}
+
+@media (max-width: 640px) {
+  .canvas-container {
+    aspect-ratio: 4/5;
+  }
+}
+
+/* Modal backdrop */
+[data-state="open"] > [data-radix-dialog-overlay] {
+  animation: fadeIn 150ms ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Custom scrollbar for shop */
+.shop-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.shop-scroll::-webkit-scrollbar-track {
+  background: #18181b;
+  border-radius: 3px;
+}
+
+.shop-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 3px;
+}
+
+/* Flame animation for golden fever */
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.animate-pulse {
+  animation: flicker 0.5s ease-in-out infinite;
+}
+
+/* Tab styling */
+[role="tablist"] {
+  gap: 4px;
+}
+
+[role="tab"][data-state="active"] {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #000;
+}
+
+/* Stat card hover */
+.stat-card {
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+/* Event banner glow */
+.event-banner {
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+}
